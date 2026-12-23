@@ -955,26 +955,36 @@ body.reduce-motion footer::before {
 .tag { display: inline-block; font-family: var(--mono); font-size: .65rem; line-height: 1.5; padding: 3px 8px; border: 1px solid #444; color: var(--gray-color); }
 .tag-status { border-color: var(--danger); background: rgba(239, 68, 68, .1); color: var(--danger); }
 .portfolio-content .btn { font-size: 1rem !important; }
-.portfolio-collapsible { padding: 0; overflow: hidden; }
-.portfolio-summary {
-    position: relative; display: block; padding: 28px 30px 22px; cursor: pointer; list-style: none;
-}
-.portfolio-summary::-webkit-details-marker { display: none; }
-.portfolio-summary:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -5px; }
-.portfolio-summary::before {
+.portfolio-retired-title { margin: 0 0 16px; font-size: 1.75rem; line-height: 1.1; }
+.portfolio-retired-title::before {
     content: 'MISSION / ' counter(project, decimal-leading-zero); display: block; margin-bottom: 16px;
     font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; color: var(--accent-color);
 }
-.portfolio-summary h3 { margin: 0 32px 18px 0; font-size: 1.75rem; line-height: 1.1; }
-.portfolio-summary .tag-status { display: table; margin: 0 auto; }
-.portfolio-toggle-icon { position: absolute; top: 31px; right: 30px; color: var(--accent-color); transition: transform .2s ease; }
-.portfolio-collapsible[open] .portfolio-toggle-icon { transform: rotate(180deg); }
-.portfolio-collapsible > .portfolio-content { padding: 0 30px 28px; }
-.portfolio-collapsible > .portfolio-content::before { display: none; }
-.portfolio-collapsible::after {
-    content: ''; display: block; height: 14px;
-    background: repeating-linear-gradient(-45deg, #f97316 0 10px, #0d0e11 10px 20px);
+.portfolio-collapsible { position: relative; display: block; padding: 0; }
+.portfolio-status-cover {
+    position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 12px; padding: 24px; border: 0; cursor: pointer; background: var(--dark-color); color: var(--light-color); font: inherit; text-align: center;
 }
+.portfolio-status-cover:focus-visible { outline: 2px solid var(--accent-color); outline-offset: -5px; }
+.portfolio-status-cover img { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; }
+.portfolio-status-cover::after { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(13, 14, 17, .24); pointer-events: none; }
+.portfolio-status-cover .tag-status { position: relative; z-index: 2; margin: 0; background: var(--dark-color); box-shadow: 0 0 0 4px var(--dark-color); }
+.portfolio-cover-hint, .portfolio-toggle-icon { position: relative; z-index: 2; color: var(--light-color); font-family: var(--mono); font-size: .72rem; }
+.portfolio-cover-hint-close { display: none; }
+.portfolio-toggle-icon { position: absolute; top: 50%; right: 20px; color: var(--light-color); transform: translateY(-50%); transition: transform .2s ease; }
+.portfolio-collapsible > .portfolio-content { display: block; padding: 0; filter: blur(7px); pointer-events: none; user-select: none; }
+.portfolio-collapsible > .portfolio-content::before { display: none; }
+.portfolio-collapsible.is-revealed > .portfolio-status-cover {
+    position: relative; inset: auto; z-index: auto; flex-direction: row; justify-content: flex-start; gap: 10px;
+    min-height: 0; margin-bottom: 14px; padding: 8px 12px; background: var(--surface-2);
+}
+.portfolio-collapsible.is-revealed > .portfolio-status-cover img,
+.portfolio-collapsible.is-revealed > .portfolio-status-cover::after,
+.portfolio-collapsible.is-revealed > .portfolio-status-cover .tag-status,
+.portfolio-collapsible.is-revealed > .portfolio-status-cover .portfolio-cover-hint-open { display: none; }
+.portfolio-collapsible.is-revealed > .portfolio-status-cover .portfolio-cover-hint-close { display: inline; }
+.portfolio-collapsible.is-revealed > .portfolio-status-cover .portfolio-toggle-icon { position: static; margin-left: auto; transform: rotate(180deg); }
+.portfolio-collapsible.is-revealed > .portfolio-content { filter: none; pointer-events: auto; user-select: auto; }
 
 .contact { padding-top: 0; }
 .contact-container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 90px; }
@@ -1165,10 +1175,6 @@ footer::before {
     .hero-watermark { top: 40px; }
     .skill-item { width: 280px; }
     .portfolio-item { padding: 24px 22px; }
-    .portfolio-collapsible { padding: 0; }
-    .portfolio-summary { padding: 24px 22px 18px; }
-    .portfolio-toggle-icon { top: 27px; right: 22px; }
-    .portfolio-collapsible > .portfolio-content { padding: 0 22px 24px; }
     .about-img { grid-template-columns: 1fr; margin-top: 0; }
     .about-img > img { grid-row: auto; width: 180px; }
     .writeup-category { grid-template-columns: 1fr; gap: 6px; }

@@ -388,29 +388,34 @@ q = N // p</code></pre>
                         </button>
                     </div>
                 </div>
-                <details class="portfolio-item portfolio-collapsible">
-                    <summary class="portfolio-summary">
-                        <h3>Multi-Platform Local AI Chatbot (Discord & WhatsApp)</h3>
-                        <span class="tag tag-status">Semi-retired</span>
-                        <span class="portfolio-toggle-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
-                    </summary>
-                    <div class="portfolio-content">
-                        <p class="portfolio-role"><i class="fas fa-user-gear"></i> Backend Developer</p>
-                        <p><span class="portfolio-description-desktop">Chatbot modular yang menghubungkan AI lokal dengan Discord dan WhatsApp. Dilengkapi pembuatan stiker, broadcast dengan rate limiting, slash commands, dan pemrosesan pesan otomatis di Linux/WSL.</span><span class="portfolio-description-mobile">Chatbot AI lokal terhubung ke Discord dan WhatsApp.</span></p>
-                        <div class="portfolio-tags">
-                            <span class="tag">Node.js</span>
-                            <span class="tag">Ollama</span>
-                            <span class="tag">Discord.js v14</span>
-                            <span class="tag">whatsapp-web.js</span>
-                            <span class="tag">Puppeteer</span>
-                            <span class="tag">FFmpeg</span>
-                        </div>
-                        <p class="portfolio-outcome">Satu backend menyediakan asisten AI lokal dan utilitas komunitas di Discord serta WhatsApp.</p>
-                        <button class="btn btn-accent" style="margin-top: 15px; padding: 8px 15px; font-size: 1rem;" onclick="openProjectDetail('ai-bot')">
-                            <i class="fas fa-file-lines"></i> Baca Studi Kasus
+                <div class="portfolio-item portfolio-retired">
+                    <h3 class="portfolio-retired-title">Multi-Platform Local AI Chatbot (Discord & WhatsApp)</h3>
+                    <div class="portfolio-collapsible">
+                        <button class="portfolio-status-cover" type="button" aria-expanded="false" aria-controls="chatbot-description">
+                            <img src="assets/images/retired.webp" alt="" aria-hidden="true">
+                            <span class="tag tag-status">Semi-retired</span>
+                            <span class="portfolio-cover-hint portfolio-cover-hint-open">Klik untuk melihat deskripsi</span>
+                            <span class="portfolio-cover-hint portfolio-cover-hint-close">Tutup deskripsi</span>
+                            <span class="portfolio-toggle-icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
                         </button>
+                        <div class="portfolio-content" id="chatbot-description" aria-hidden="true" inert>
+                            <p class="portfolio-role"><i class="fas fa-user-gear"></i> Backend Developer</p>
+                            <p><span class="portfolio-description-desktop">Chatbot modular yang menghubungkan AI lokal dengan Discord dan WhatsApp. Dilengkapi pembuatan stiker, broadcast dengan rate limiting, slash commands, dan pemrosesan pesan otomatis di Linux/WSL.</span><span class="portfolio-description-mobile">Chatbot AI lokal terhubung ke Discord dan WhatsApp.</span></p>
+                            <div class="portfolio-tags">
+                                <span class="tag">Node.js</span>
+                                <span class="tag">Ollama</span>
+                                <span class="tag">Discord.js v14</span>
+                                <span class="tag">whatsapp-web.js</span>
+                                <span class="tag">Puppeteer</span>
+                                <span class="tag">FFmpeg</span>
+                            </div>
+                            <p class="portfolio-outcome">Satu backend menyediakan asisten AI lokal dan utilitas komunitas di Discord serta WhatsApp.</p>
+                            <button class="btn btn-accent" style="margin-top: 15px; padding: 8px 15px; font-size: 1rem;" onclick="openProjectDetail('ai-bot')">
+                                <i class="fas fa-file-lines"></i> Baca Studi Kasus
+                            </button>
+                        </div>
                     </div>
-                </details>
+                </div>
                 <div class="portfolio-item">
                     <div class="portfolio-content">
                         <h3>Perpusri: Digital Library System</h3>
@@ -718,6 +723,17 @@ q = N // p</code></pre>
         }
 
         window.initGsapAnimations?.();
+
+        document.querySelectorAll('.portfolio-status-cover').forEach(button => {
+            button.addEventListener('click', () => {
+                const collapsible = button.closest('.portfolio-collapsible');
+                const isRevealed = collapsible.classList.toggle('is-revealed');
+                button.setAttribute('aria-expanded', String(isRevealed));
+                const content = collapsible.querySelector('.portfolio-content');
+                content.setAttribute('aria-hidden', String(!isRevealed));
+                content.toggleAttribute('inert', !isRevealed);
+            });
+        });
 
         document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
