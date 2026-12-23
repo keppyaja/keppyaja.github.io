@@ -698,6 +698,7 @@ body.reduce-motion footer::before {
 
 .hero h1 { margin-bottom: 26px; }
 .hero h1 span { color: var(--accent-color); }
+.hero-summary { max-width: 520px; margin: 0 0 20px; font-size: 1.05rem; font-weight: 600; }
 .hero-tagline {
     max-width: 440px;
     margin: -10px 0 16px;
@@ -947,10 +948,12 @@ body.reduce-motion footer::before {
 .portfolio-content h3 { font-size: 1.75rem; line-height: 1.1; margin-bottom: 16px; }
 .portfolio-content p { font-size: .95rem; }
 .portfolio-description-mobile { display: none; }
+.portfolio-content .portfolio-outcome { margin: 14px 0 0; padding-left: 12px; border-left: 2px solid var(--accent-color); }
 .portfolio-content .portfolio-role { font-family: var(--mono); font-size: .7rem; color: var(--physical); }
 .portfolio-role i { display: none; }
 .portfolio-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
 .tag { display: inline-block; font-family: var(--mono); font-size: .65rem; line-height: 1.5; padding: 3px 8px; border: 1px solid #444; color: var(--gray-color); }
+.tag-status { border-color: var(--danger); background: rgba(239, 68, 68, .1); color: var(--danger); }
 .portfolio-content .btn { font-size: 1rem !important; }
 
 .contact { padding-top: 0; }
